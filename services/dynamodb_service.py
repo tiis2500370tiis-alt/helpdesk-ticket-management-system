@@ -16,11 +16,18 @@ class DynamoDBServiceError(Exception):
 
 
 def _table():
-    session_kwargs = {"region_name": Config.AWS_REGION}
+    session_kwargs = {
+        "region_name": Config.AWS_REGION
+    }
 
-    if Config.AWS_ACCESS_KEY_ID and Config.AWS_SECRET_ACCESS_KEY:
+    if (
+        Config.AWS_ACCESS_KEY_ID
+        and Config.AWS_SECRET_ACCESS_KEY
+        and Config.AWS_SESSION_TOKEN
+    ):
         session_kwargs["aws_access_key_id"] = Config.AWS_ACCESS_KEY_ID
         session_kwargs["aws_secret_access_key"] = Config.AWS_SECRET_ACCESS_KEY
+        session_kwargs["aws_session_token"] = Config.AWS_SESSION_TOKEN
 
     dynamodb = boto3.resource("dynamodb", **session_kwargs)
     return dynamodb.Table(Config.DYNAMODB_TABLE)
