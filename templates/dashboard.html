@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Helpdesk Tickets{% endblock %}
+
+{% block content %}
+<section class="page-header d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Helpdesk Dashboard</h1>
+        <p class="text-muted mb-0">Track and manage IT support requests from one place.</p>
+    </div>
+    <a class="btn btn-primary" href="{{ url_for('create_ticket_view') }}">Create Ticket</a>
+</section>
+
+<section class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <span>Total Tickets</span>
+            <strong>{{ stats.total }}</strong>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <span>Open</span>
+            <strong>{{ stats.open }}</strong>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <span>In Progress</span>
+            <strong>{{ stats.in_progress }}</strong>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <span>Closed</span>
+            <strong>{{ stats.closed }}</strong>
+        </div>
+    </div>
+</section>
+
+<section class="table-shell">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="h5 mb-0">Tickets</h2>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Ticket ID</th>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Created Date</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ticket in tickets %}
+                    <tr>
+                        <td class="ticket-id">{{ ticket.ticket_id[:8] }}</td>
+                        <td>{{ ticket.title }}</td>
+                        <td>{{ ticket.category }}</td>
+                        <td><span class="badge priority-{{ ticket.priority|lower }}">{{ ticket.priority }}</span></td>
+                        <td><span class="badge status-badge">{{ ticket.status }}</span></td>
+                        <td>{{ ticket.created_at }}</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('ticket_details', ticket_id=ticket.ticket_id) }}">View</a>
+                            <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('edit_ticket', ticket_id=ticket.ticket_id) }}">Edit</a>
+                            <button class="btn btn-sm btn-outline-danger" type="button" data-bs-toggle="modal"
+                                    data-bs-target="#deleteModal" data-ticket-id="{{ ticket.ticket_id }}"
+                                    data-ticket-title="{{ ticket.title }}">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-5">No tickets found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title fs-5" id="deleteModalLabel">Delete Ticket</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Are you sure you want to delete <strong id="deleteTicketTitle"></strong>?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form id="deleteTicketForm" method="post">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

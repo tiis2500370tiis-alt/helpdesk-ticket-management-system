@@ -1,0 +1,160 @@
+:root {
+    --dark-blue: #102a43;
+    --blue: #1f5f99;
+    --light-blue: #e8f1f8;
+    --grey: #eef2f6;
+    --text: #243b53;
+    --muted: #627d98;
+    --white: #ffffff;
+}
+
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    background: #273955;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    font-size: 16px;
+}
+
+main {
+    flex: 1;
+}
+
+.app-navbar {
+    background: var(--dark-blue);
+    box-shadow: 0 8px 24px rgba(16, 42, 67, 0.16);
+}
+
+.page-header,
+.details-header,
+.form-panel,
+.table-shell,
+.details-main,
+.details-side,
+.error-panel {
+    background: var(--white);
+    border: 1px solid #d9e2ec;
+    border-radius: 8px;
+    padding: 1.25rem;
+}
+
+.stat-card {
+    background: var(--white);
+    border: 1px solid #d9e2ec;
+    border-left: 4px solid var(--blue);
+    border-radius: 8px;
+    padding: 1rem;
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.stat-card strong {
+    color: var(--dark-blue);
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.table th {
+    color: var(--dark-blue);
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+.ticket-id {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+.badge {
+    border-radius: 6px;
+    font-weight: 600;
+    padding: 0.45rem 0.6rem;
+}
+
+.priority-low {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.priority-medium {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.priority-high {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-badge {
+    background: var(--light-blue);
+    color: var(--dark-blue);
+}
+
+.btn-primary {
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background: var(--dark-blue);
+    border-color: var(--dark-blue);
+}
+
+.form-page {
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.details-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr) 360px;
+}
+
+.pre-line {
+    white-space: pre-line;
+}
+
+.error-panel {
+    max-width: 640px;
+    margin: 4rem auto;
+}
+
+footer {
+    background: var(--white);
+}
+
+@media (max-width: 991.98px) {
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .page-header,
+    .details-header,
+    .form-panel,
+    .table-shell,
+    .details-main,
+    .details-side,
+    .error-panel {
+        padding: 1rem;
+    }
+
+    .stat-card strong {
+        font-size: 1.65rem;
+    }
+}

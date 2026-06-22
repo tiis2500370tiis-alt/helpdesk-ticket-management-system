@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Ticket | Helpdesk Tickets{% endblock %}
+
+{% block content %}
+<div class="form-page">
+    <div class="mb-4">
+        <h1 class="h3 mb-1">Edit Ticket</h1>
+        <p class="text-muted mb-0">Update ticket information and workflow status.</p>
+    </div>
+
+    <form class="form-panel" method="post" novalidate>
+        <div class="row g-3">
+            <div class="col-12">
+                <label class="form-label" for="title">Ticket Title</label>
+                <input class="form-control" id="title" name="title" maxlength="120" required value="{{ ticket.title }}">
+            </div>
+            <div class="col-12">
+                <label class="form-label" for="description">Description</label>
+                <textarea class="form-control" id="description" name="description" rows="5" maxlength="2000" required>{{ ticket.description }}</textarea>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="category">Category</label>
+                <select class="form-select" id="category" name="category" required>
+                    {% for category in config.TICKET_CATEGORIES %}
+                        <option value="{{ category }}" {% if ticket.category == category %}selected{% endif %}>{{ category }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="priority">Priority</label>
+                <select class="form-select" id="priority" name="priority" required>
+                    {% for priority in config.PRIORITIES %}
+                        <option value="{{ priority }}" {% if ticket.priority == priority %}selected{% endif %}>{{ priority }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="status">Status</label>
+                <select class="form-select" id="status" name="status" required>
+                    {% for status in config.STATUSES %}
+                        <option value="{{ status }}" {% if ticket.status == status %}selected{% endif %}>{{ status }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Ticket ID</label>
+                <input class="form-control" value="{{ ticket.ticket_id }}" disabled>
+            </div>
+        </div>
+        <div class="d-flex gap-2 justify-content-end mt-4">
+            <a class="btn btn-outline-secondary" href="{{ url_for('ticket_details', ticket_id=ticket.ticket_id) }}">Cancel</a>
+            <button class="btn btn-primary" type="submit">Save Changes</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
